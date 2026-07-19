@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>محفظة الوالدة</title>
+
+<!-- iOS / Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="محفظة الوالدة">
+<meta name="theme-color" content="#0B0F14">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDIiIGZpbGw9IiMwQjBGMTQiLz4KPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMyIiBmaWxsPSIjMTMxOTIwIi8+CjxwYXRoIGQ9Ik00NiA2NmMwLTguOCA3LjItMTYgMTYtMTZoNjhjOC44IDAgMTYgNy4yIDE2IDE2djEwSDQ2VjY2eiIgZmlsbD0iI0M5QTIyNyIvPgo8cmVjdCB4PSI0NiIgeT0iNzYiIHdpZHRoPSIxMDAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFCMjMyQyIgc3Ryb2tlPSIjQzlBMjI3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDYiIHI9IjEwIiBmaWxsPSIjRTRDODc0Ii8+Cjwvc3ZnPgo=">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDIiIGZpbGw9IiMwQjBGMTQiLz4KPHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMyIiBmaWxsPSIjMTMxOTIwIi8+CjxwYXRoIGQ9Ik00NiA2NmMwLTguOCA3LjItMTYgMTYtMTZoNjhjOC44IDAgMTYgNy4yIDE2IDE2djEwSDQ2VjY2eiIgZmlsbD0iI0M5QTIyNyIvPgo8cmVjdCB4PSI0NiIgeT0iNzYiIHdpZHRoPSIxMDAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFCMjMyQyIgc3Ryb2tlPSIjQzlBMjI3IiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8Y2lyY2xlIGN4PSIxMjAiIGN5PSIxMDYiIHI9IjEwIiBmaWxsPSIjRTRDODc0Ii8+Cjwvc3ZnPgo=">
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22%D9%85%D8%AD%D9%81%D8%B8%D8%A9%20%D8%A7%D9%84%D9%88%D8%A7%D9%84%D8%AF%D8%A9%22,%22short_name%22:%22%D8%A7%D9%84%D9%85%D8%AD%D9%81%D8%B8%D8%A9%22,%22display%22:%22standalone%22,%22background_color%22:%22%230B0F14%22,%22theme_color%22:%22%230B0F14%22,%22start_url%22:%22.%22}">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
+        colors: {
+          base: { 950: '#0B0F14', 900: '#131920', 800: '#1B232C', 700: '#26303B' },
+          gold: { DEFAULT: '#C9A227', soft: '#E4C874', dim: '#8A7228' },
+          ink: { 100: '#F5F1E8', 400: '#8B94A0', 600: '#5C6672' },
+          okgreen: '#4CAF7D'
+        }
+      }
+    }
+  }
+</script>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- html2pdf -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { background:#0B0F14; overscroll-behavior-y: contain; }
+  body { font-family: 'Tajawal', sans-serif; }
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: calc(env(safe-area-inset-bottom) + 1rem); }
+  .nums { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+  .card-texture {
+    background:
+      radial-gradient(120% 140% at 12% -10%, rgba(201,162,39,0.16), transparent 55%),
+      linear-gradient(155deg, #171F27 0%, #10151b 65%, #0d1117 100%);
+  }
+  .card-border {
+    border: 1px solid rgba(201,162,39,0.35);
+  }
+  .chip {
+    background: linear-gradient(135deg, #E4C874, #C9A227 45%, #8A7228 100%);
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #26303B; border-radius: 999px; }
+
+  .log-enter { animation: logIn .25s ease-out; }
+  @keyframes logIn { from { opacity:0; transform: translateY(-6px);} to {opacity:1; transform:translateY(0);} }
+
+  .toast-anim { animation: toastIn .25s ease-out, toastOut .25s ease-in 2.2s forwards; }
+  @keyframes toastIn { from {opacity:0; transform: translateY(10px);} to {opacity:1; transform:translateY(0);} }
+  @keyframes toastOut { to {opacity:0; transform: translateY(10px);} }
+
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; margin:0; }
+  input[type=number] { -moz-appearance: textfield; }
+</style>
+</head>
+
+<body class="bg-base-950 text-ink-100 min-h-screen antialiased">
+
+<div class="max-w-md mx-auto min-h-screen flex flex-col safe-top safe-bottom px-5">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between pt-6 pb-5">
+    <div>
+      <h1 class="text-xl font-extrabold tracking-tight text-ink-100">محفظة الوالدة</h1>
+      <p class="text-xs text-ink-400 mt-0.5">مدخرات ومعاش شهري</p>
+    </div>
+    <button id="exportBtn" class="w-11 h-11 rounded-full bg-base-800 border border-base-700 flex items-center justify-center text-gold-soft active:scale-95 transition" aria-label="تصدير تقرير PDF">
+      <i class="fa-solid fa-file-invoice text-base"></i>
+    </button>
+  </header>
+
+  <!-- Hero wallet card -->
+  <section class="card-texture card-border rounded-3xl p-5 relative overflow-hidden shadow-2xl shadow-black/40">
+    <div class="flex items-start justify-between">
+      <div class="w-11 h-8 chip rounded-md"></div>
+      <i class="fa-solid fa-wallet text-gold-soft/70 text-lg"></i>
+    </div>
+
+    <p class="text-ink-400 text-xs mt-6 tracking-wide">الإجمالي الكلي</p>
+    <p id="grandTotal" class="nums text-4xl font-black text-gold-soft mt-1 leading-tight">0 <span class="text-lg font-bold text-ink-400">جنيه</span></p>
+
+    <div class="flex items-center justify-between mt-6 text-[11px] text-ink-400">
+      <span id="cardNumber" class="nums tracking-widest">•••• ••••</span>
+      <span id="lastUpdate">آخر تحديث: —</span>
+    </div>
+  </section>
+
+  <!-- Stat cards -->
+  <section class="grid grid-cols-2 gap-3 mt-4">
+    <div class="bg-base-900 border border-base-700 rounded-2xl p-4">
+      <div class="flex items-center gap-2 text-ink-400 text-xs">
+        <i class="fa-solid fa-sack-dollar text-gold-soft"></i>
+        <span>المبلغ الأساسي</span>
+      </div>
+      <p id="principalDisplay" class="nums text-lg font-bold mt-2 text-ink-100">0 جنيه</p>
+    </div>
+    <div class="bg-base-900 border border-base-700 rounded-2xl p-4">
+      <div class="flex items-center gap-2 text-ink-400 text-xs">
+        <i class="fa-solid fa-coins text-gold-soft"></i>
+        <span>إجمالي المعاشات</span>
+      </div>
+      <p id="pensionDisplay" class="nums text-lg font-bold mt-2 text-ink-100">0 جنيه</p>
+    </div>
+  </section>
+
+  <!-- Quick action: add pension -->
+  <button id="addPensionBtn" class="mt-4 w-full bg-gold hover:bg-gold-soft text-base-950 font-extrabold rounded-2xl py-4 flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg shadow-gold/10">
+    <i class="fa-solid fa-plus"></i>
+    <span>إضافة معاش الشهر</span>
+    <span class="nums">(+1,100 جنيه)</span>
+  </button>
+
+  <!-- Update principal -->
+  <section class="mt-6">
+    <p class="text-xs text-ink-400 mb-2">تحديث المبلغ الأساسي</p>
+    <div class="flex gap-2">
+      <div class="flex-1 relative">
+        <input id="principalInput" type="number" inputmode="decimal" placeholder="0"
+          class="nums w-full bg-base-900 border border-base-700 rounded-xl py-3 px-4 text-ink-100 placeholder-ink-600 focus:outline-none focus:ring-2 focus:ring-gold/60 focus:border-gold/60 transition text-left" dir="ltr">
+      </div>
+      <button id="savePrincipalBtn" class="bg-base-800 border border-base-700 rounded-xl px-5 text-gold-soft font-bold active:scale-95 transition">
+        <i class="fa-solid fa-check"></i>
+        <span class="mr-1 text-sm">حفظ</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Activity log -->
+  <section class="mt-7 flex-1 flex flex-col min-h-0">
+    <div class="flex items-center justify-between mb-2">
+      <p class="text-xs text-ink-400 flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        سجل الحركات
+      </p>
+      <button id="clearLogBtn" class="text-[11px] text-ink-600 active:text-ink-400 transition">مسح السجل</button>
+    </div>
+    <div id="logList" class="space-y-2 overflow-y-auto pb-4" style="max-height: 34vh;">
+      <p id="logEmpty" class="text-ink-600 text-sm text-center py-6">لا توجد حركات بعد</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden bg-base-800 border border-gold/40 text-ink-100 text-sm px-4 py-2.5 rounded-full shadow-xl z-50"></div>
+
+<!-- Hidden printable report for PDF export -->
+<div id="pdfRoot" style="position:fixed; top:-10000px; left:-10000px; width:210mm; background:#ffffff; color:#111111; font-family:'Tajawal', sans-serif;" dir="rtl">
+  <div style="padding:16mm 14mm;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #C9A227; padding-bottom:10mm; margin-bottom:10mm;">
+      <div>
+        <h1 style="margin:0; font-size:22px; font-weight:800; color:#111;">تقرير المحفظة المالية</h1>
+        <p style="margin:4px 0 0; font-size:12px; color:#666;">مدخرات ومعاش الوالدة الشهري</p>
+      </div>
+      <div style="text-align:left; font-size:11px; color:#666;">
+        <p style="margin:0;">تاريخ التصدير</p>
+        <p id="pdfDate" style="margin:2px 0 0; font-weight:700; color:#111;"></p>
+      </div>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse; margin-bottom:10mm;">
+      <tbody>
+        <tr>
+          <td style="padding:8px 0; font-size:13px; color:#555; border-bottom:1px solid #eee;">المبلغ الأساسي</td>
+          <td id="pdfPrincipal" style="padding:8px 0; font-size:13px; font-weight:700; text-align:left; border-bottom:1px solid #eee; direction:ltr;"></td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0; font-size:13px; color:#555; border-bottom:1px solid #eee;">إجمالي المعاشات المُضافة</td>
+          <td id="pdfPension" style="padding:8px 0; font-size:13px; font-weight:700; text-align:left; border-bottom:1px solid #eee; direction:ltr;"></td>
+        </tr>
+        <tr>
+          <td style="padding:12px 0 4px; font-size:15px; color:#111; font-weight:800;">الإجمالي الكلي</td>
+          <td id="pdfGrandTotal" style="padding:12px 0 4px; font-size:18px; font-weight:900; text-align:left; color:#8A7228; direction:ltr;"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-size:14px; font-weight:800; margin:0 0 4mm; color:#111;">سجل الحركات</h2>
+    <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+      <thead>
+        <tr>
+          <th style="text-align:right; padding:6px 0; border-bottom:1.5px solid #C9A227; color:#555; font-weight:700;">التاريخ</th>
+          <th style="text-align:right; padding:6px 0; border-bottom:1.5px solid #C9A227; color:#555; font-weight:700;">الوصف</th>
+          <th style="text-align:left; padding:6px 0; border-bottom:1.5px solid #C9A227; color:#555; font-weight:700; direction:ltr;">القيمة</th>
+        </tr>
+      </thead>
+      <tbody id="pdfLogBody"></tbody>
+    </table>
+
+    <p style="margin-top:14mm; font-size:10px; color:#999; text-align:center;">تم إنشاء هذا التقرير تلقائيًا من تطبيق محفظة الوالدة</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'motherWallet_v1';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      principal: 0,
+      pensionTotal: 0,
+      transactions: [],
+      cardNumber: String(Math.floor(1000 + Math.random() * 8999))
+    };
+  }
+
+  let state = loadState();
+  if (!state.cardNumber) state.cardNumber = String(Math.floor(1000 + Math.random() * 8999));
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function fmt(n) {
+    const val = Number(n) || 0;
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(val) + ' جنيه';
+  }
+
+  function fmtDate(ts) {
+    return new Intl.DateTimeFormat('ar-EG', {
+      numberingSystem: 'latn',
+      day: '2-digit', month: 'short', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    }).format(new Date(ts));
+  }
+
+  const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function addTransaction(label, amount, type) {
+    state.transactions.unshift({
+      id: Date.now() + Math.random().toString(16).slice(2),
+      label, amount, type,
+      date: Date.now()
+    });
+    save();
+    render();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('hidden');
+    toast.classList.remove('toast-anim');
+    void toast.offsetWidth;
+    toast.classList.add('toast-anim');
+    setTimeout(() => toast.classList.add('hidden'), 2500);
+  }
+
+  function render() {
+    const grand = (Number(state.principal) || 0) + (Number(state.pensionTotal) || 0);
+    document.getElementById('grandTotal').innerHTML = new Intl.NumberFormat('en-US', {maximumFractionDigits:2}).format(grand) + ' <span class="text-lg font-bold text-ink-400">جنيه</span>';
+    document.getElementById('principalDisplay').textContent = fmt(state.principal);
+    document.getElementById('pensionDisplay').textContent = fmt(state.pensionTotal);
+    document.getElementById('principalInput').value = state.principal || '';
+    document.getElementById('cardNumber').textContent = '•••• ' + state.cardNumber;
+
+    const last = state.transactions[0];
+    document.getElementById('lastUpdate').textContent = 'آخر تحديث: ' + (last ? fmtDate(last.date) : '—');
+
+    const logList = document.getElementById('logList');
+    logList.innerHTML = '';
+    if (state.transactions.length === 0) {
+      logList.innerHTML = '<p id="logEmpty" class="text-ink-600 text-sm text-center py-6">لا توجد حركات بعد</p>';
+    } else {
+      state.transactions.forEach(tx => {
+        const row = document.createElement('div');
+        row.className = 'log-enter flex items-center justify-between bg-base-900 border border-base-700 rounded-xl px-3.5 py-3';
+        const isPositive = tx.amount >= 0;
+        const iconClass = tx.type === 'pension' ? 'fa-coins' : (tx.type === 'principal' ? 'fa-sack-dollar' : 'fa-circle-info');
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-base-800 flex items-center justify-center shrink-0 text-gold-soft">
+              <i class="fa-solid ${iconClass} text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-sm text-ink-100 truncate">${tx.label}</p>
+              <p class="text-[11px] text-ink-600 nums">${fmtDate(tx.date)}</p>
+            </div>
+          </div>
+          <span class="nums text-sm font-bold shrink-0 ${isPositive ? 'text-okgreen' : 'text-red-400'}">${isPositive ? '+' : ''}${new Intl.NumberFormat('en-US').format(tx.amount)}</span>
+        `;
+        logList.appendChild(row);
+      });
+    }
+  }
+
+  // Add pension
+  document.getElementById('addPensionBtn').addEventListener('click', () => {
+    const amount = 1100;
+    state.pensionTotal = (Number(state.pensionTotal) || 0) + amount;
+    const d = new Date();
+    const label = `تمت إضافة معاش شهر ${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+    addTransaction(label, amount, 'pension');
+    showToast('تمت إضافة معاش الشهر بنجاح');
+  });
+
+  // Save principal
+  document.getElementById('savePrincipalBtn').addEventListener('click', () => {
+    const input = document.getElementById('principalInput');
+    const newVal = parseFloat(input.value);
+    if (isNaN(newVal) || newVal < 0) {
+      showToast('من فضلك أدخل قيمة صحيحة');
+      return;
+    }
+    const oldVal = Number(state.principal) || 0;
+    const diff = newVal - oldVal;
+    state.principal = newVal;
+    if (diff !== 0) {
+      addTransaction(`تم تحديث المبلغ الأساسي إلى ${fmt(newVal)}`, diff, 'principal');
+    } else {
+      save();
+      render();
+    }
+    showToast('تم حفظ المبلغ الأساسي');
+  });
+
+  // Clear log (log only, keeps balances)
+  document.getElementById('clearLogBtn').addEventListener('click', () => {
+    if (state.transactions.length === 0) return;
+    if (confirm('هل تريد مسح سجل الحركات؟ لن يتم تغيير الأرصدة.')) {
+      state.transactions = [];
+      save();
+      render();
+      showToast('تم مسح السجل');
+    }
+  });
+
+  // Export PDF
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const grand = (Number(state.principal) || 0) + (Number(state.pensionTotal) || 0);
+    document.getElementById('pdfDate').textContent = fmtDate(Date.now());
+    document.getElementById('pdfPrincipal').textContent = fmt(state.principal);
+    document.getElementById('pdfPension').textContent = fmt(state.pensionTotal);
+    document.getElementById('pdfGrandTotal').textContent = fmt(grand);
+
+    const body = document.getElementById('pdfLogBody');
+    body.innerHTML = '';
+    if (state.transactions.length === 0) {
+      body.innerHTML = '<tr><td colspan="3" style="padding:10px 0; color:#999; text-align:center;">لا توجد حركات مسجلة</td></tr>';
+    } else {
+      state.transactions.forEach(tx => {
+        const tr = document.createElement('tr');
+        const isPositive = tx.amount >= 0;
+        tr.innerHTML = `
+          <td style="padding:6px 0; border-bottom:1px solid #f0f0f0; color:#444; white-space:nowrap;">${fmtDate(tx.date)}</td>
+          <td style="padding:6px 0; border-bottom:1px solid #f0f0f0; color:#222;">${tx.label}</td>
+          <td style="padding:6px 0; border-bottom:1px solid #f0f0f0; text-align:left; direction:ltr; color:${isPositive ? '#2f7d54' : '#b3261e'}; font-weight:700;">${isPositive ? '+' : ''}${new Intl.NumberFormat('en-US').format(tx.amount)}</td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    showToast('جاري تجهيز الملف...');
+    const el = document.getElementById('pdfRoot');
+    const opt = {
+      margin: 0,
+      filename: `تقرير-المحفظة-${new Date().toISOString().slice(0,10)}.pdf`,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    html2pdf().set(opt).from(el).save();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
